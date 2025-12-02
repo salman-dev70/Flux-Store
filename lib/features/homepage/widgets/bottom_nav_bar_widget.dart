@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flux_store/utils/App%20Routes/app_routes.dart';
 import 'package:get/get.dart';
 import '../HomePage controller/homepage_controller.dart';
 import 'package:flux_store/utils/imagesPaths/images_path.dart';
@@ -52,7 +53,14 @@ class CustomBottomNav extends StatelessWidget {
     } else if (index == 2) {
       // Shopping Bag tab
       return GestureDetector(
-        onTap: () => controller.changeTab(index),
+        onTap: () {
+          controller.changeTab(index);
+
+          Get.toNamed(AppRoutes.addToFav)?.then((_) {
+            controller.resetToHome();
+          });
+        },
+
         child: Icon(
           Icons.shopping_bag_outlined,
           size: 28,

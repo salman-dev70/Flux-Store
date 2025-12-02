@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flux_store/features/ScreenForAddtoFavourite/controller/favrt_controller.dart';
+import 'package:flux_store/features/ScreenForAddtoFavourite/view/favourite_items.dart';
 import 'package:flux_store/features/homepage/HomePage%20controller/homepage_controller.dart';
+import 'package:flux_store/features/homepage/widgets/banner_slider_widget.dart';
 import 'package:flux_store/features/homepage/widgets/bottom_nav_bar_widget.dart';
 import 'package:flux_store/features/homepage/widgets/category_widget.dart';
 import 'package:flux_store/features/homepage/widgets/feature_products_widget.dart';
 import 'package:flux_store/features/homepage/widgets/recommended_product_widget.dart';
 import 'package:flux_store/features/homepage/widgets/top_collections_widget.dart';
+import 'package:flux_store/utils/App%20Routes/app_routes.dart';
 import 'package:flux_store/utils/StringResources/String_resources.dart';
 import 'package:flux_store/utils/imagesPaths/images_path.dart';
 import 'package:get/get.dart';
@@ -45,10 +49,48 @@ class Homepage extends StatelessWidget {
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 16.0),
-                child: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.favorite_border, size: 30),
-                ),
+                child: Obx(() {
+                  final favController = Get.find<FavoritesController>();
+                  final favCount = favController.favoriteItems.length;
+
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          Get.toNamed(AppRoutes.favoritesScreen);
+                        },
+                        icon: Icon(Icons.favorite_border, size: 30),
+                      ),
+                      if (favCount > 0)
+                        Positioned(
+                          right: 4,
+                          top: 4,
+                          child: Container(
+                            padding: EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                            constraints: BoxConstraints(
+                              minWidth: 16,
+                              minHeight: 16,
+                            ),
+                            child: Center(
+                              child: Text(
+                                '$favCount',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                }),
               ),
             ],
           ),
@@ -79,35 +121,7 @@ class Homepage extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(top: 30),
-              child: Stack(
-                children: [
-                  Align(
-                    alignment: Alignment.center,
-                    child: Container(
-                      width: 320,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      clipBehavior: Clip.hardEdge,
-                      child: Image.asset(ImagesPath.cover, fit: BoxFit.cover),
-                    ),
-                  ),
-                  Positioned(
-                    top: 30,
-                    right: 50,
-                    child: Text(
-                      StringResources.autumn,
-                      style: TextStyle(
-                        fontFamily: 'ProductSans',
-                        fontSize: 24,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              child: BannerSlider(),
             ),
           ),
 

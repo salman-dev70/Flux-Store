@@ -1,149 +1,166 @@
 import 'package:flutter/material.dart';
-import 'package:flux_store/features/ScreenForAddtoFavourite/widgets/product_card.dart';
+import 'package:flux_store/features/ScreenForAddtoFavourite/controller/favrt_controller.dart';
+import 'package:flux_store/features/productDetail%20page/view/product_detail_screen.dart';
+import 'package:flux_store/utils/App%20Routes/app_routes.dart';
 import 'package:flux_store/utils/StringResources/String_resources.dart';
 import 'package:flux_store/utils/imagesPaths/images_path.dart';
+import 'package:get/get.dart';
 
-class CollectionPage extends StatelessWidget {
-  const CollectionPage({super.key});
+class ProductGridBannerPage extends StatelessWidget {
+  final favController = Get.find<FavoritesController>();
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> products = [
-      {
-        "image": ImagesPath.fav1,
-        "title": "Knitted Vest Dress",
-        "price": "\$85.00",
-        "rating": 50,
-      },
-      {
-        "image": ImagesPath.fav2,
-        "title": "Knitted Dress",
-        "price": "\$64.00",
-        "rating": 39,
-      },
-      {
-        "image": ImagesPath.fav3,
-        "title": "Ribbed Top",
-        "price": "\$25.00",
-        "rating": 37,
-      },
-      {
-        "image": ImagesPath.fav4,
-        "title": "Crop top beige",
-        "price": "\$24.00",
-        "rating": 39,
-      },
-      {
-        "image": ImagesPath.fav1,
-        "title": "Knitted Vest Dress",
-        "price": "\$85.00",
-        "rating": 50,
-      },
-      {
-        "image": ImagesPath.fav2,
-        "title": "Knitted Dress",
-        "price": "\$64.00",
-        "rating": 39,
-      },
-      {
-        "image": ImagesPath.fav3,
-        "title": "Ribbed Top",
-        "price": "\$25.00",
-        "rating": 37,
-      },
-      {
-        "image": ImagesPath.fav4,
-        "title": "Crop top beige",
-        "price": "\$24.00",
-        "rating": 39,
-      },
-    ];
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: Container(
-          margin: const EdgeInsets.only(left: 15),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            shape: BoxShape.circle,
-          ),
-          child: GestureDetector(
-            onTap: () {},
-            child: Image.asset(ImagesPath.back),
-          ),
-        ),
-      ),
-
-      // ---------------- BODY -------------------
-      body: Stack(
-        children: [
-          CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Container(
-                  height: 250,
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                Container(
                   width: double.infinity,
+                  height: 300,
                   child: Image.asset(ImagesPath.cover, fit: BoxFit.cover),
                 ),
-              ),
 
-              SliverToBoxAdapter(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(40),
-                      topRight: Radius.circular(40),
+                // TITLE
+                Positioned(
+                  top: 30,
+                  right: 50,
+                  child: Text(
+                    StringResources.autumn,
+                    style: TextStyle(
+                      fontFamily: 'ProductSans',
+                      fontSize: 24,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  padding: const EdgeInsets.all(20),
-                  child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: products.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 15,
-                          mainAxisSpacing: 20,
-                          childAspectRatio: 0.65,
-                        ),
-                    itemBuilder: (context, index) {
-                      final p = products[index];
-                      return ProductCard(
-                        image: p["image"],
-                        title: p["title"],
-                        price: p["price"],
-                        rating: p["rating"],
-                      );
-                    },
-                  ),
                 ),
-              ),
-            ],
-          ),
-
-          Positioned(
-            top: 210,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: 50,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(40),
-                  topRight: Radius.circular(40),
+              ],
+            ),
+            Transform.translate(
+              offset: Offset(0, -50),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(25),
+                    topRight: Radius.circular(25),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.2),
+                      blurRadius: 6,
+                      offset: Offset(2, 0),
+                    ),
+                  ],
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Obx(
+                    () => GridView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: favController.products.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        childAspectRatio: 0.62,
+                      ),
+                      itemBuilder: (context, index) {
+                        final product = favController.products[index];
+                        return GestureDetector(
+                          onTap: () {
+                            Get.toNamed(
+                              AppRoutes.productDetail,
+                              arguments: product,
+                            );
+                          },
+                          child: Stack(
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    height: 200,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(15),
+                                      child: Image.asset(
+                                        product.image,
+                                        height: 190,
+                                        width: double.infinity,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          product.name,
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        SizedBox(height: 4),
+                                        Text(
+                                          product.price,
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.grey[700],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Positioned(
+                                top: 8,
+                                right: 8,
+                                child: Obx(
+                                  () => GestureDetector(
+                                    onTap:
+                                        () => favController.toggleFavorite(
+                                          product,
+                                        ),
+                                    child: CircleAvatar(
+                                      radius: 15,
+                                      backgroundColor: Colors.white,
+                                      child: Icon(
+                                        product.isFavorite.value
+                                            ? Icons.favorite
+                                            : Icons.favorite_border,
+                                        color:
+                                            product.isFavorite.value
+                                                ? Colors.red
+                                                : Colors.grey,
+                                        size: 18,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
-
-// -----------------------------------------------------------------

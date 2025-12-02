@@ -1,3 +1,5 @@
+import 'dart:core';
+
 class ImagesPath {
   static const String startingImage = 'assets/images/start.jpg';
   static const String welcomeText = 'assets/images/welcome2.png';
@@ -26,4 +28,9 @@ class ImagesPath {
   static const String fav3 = 'assets/images/fav3.png';
   static const String fav4 = 'assets/images/fav4.png';
   static const String back = 'assets/images/back.png';
+  static const String firstBan = 'assets/images/1stban.png';
+  static const String firstBan1 = 'assets/images/firstban.png';
+  static const String secondBan = 'assets/images/2ndban.png';
+  static const String lastban1 = 'assets/images/lastban1.png';
+  static const String lastban2 = 'assets/images/lastban2.png';
 }
